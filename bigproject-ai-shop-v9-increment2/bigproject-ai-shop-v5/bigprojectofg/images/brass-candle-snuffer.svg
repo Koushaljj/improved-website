@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc8d"/><stop offset=".45" stop-color="#c8963a"/><stop offset="1" stop-color="#8a5f1c"/></linearGradient>
+<linearGradient id="r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5218"/><stop offset=".3" stop-color="#f1d484"/><stop offset=".6" stop-color="#c2902f"/><stop offset="1" stop-color="#6e4813"/></linearGradient>
+<filter id="s" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<ellipse cx="310" cy="470" rx="230" ry="18" fill="#4a3208" opacity=".35" filter="url(#s)"/>
+<g transform="rotate(-18 300 300)">
+<!-- handle -->
+<rect x="70" y="287" width="300" height="14" rx="7" fill="url(#r)"/>
+<circle cx="74" cy="294" r="22" fill="none" stroke="url(#r)" stroke-width="10"/>
+<rect x="330" y="280" width="26" height="28" rx="6" fill="url(#r)"/>
+<!-- bell cone -->
+<path d="M355 258c60-6 120 8 160 36-40 28-100 42-160 36z" fill="url(#b)"/>
+<path d="M370 270c40-2 80 6 110 22" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round" fill="none"/>
+<ellipse cx="357" cy="294" rx="14" ry="38" fill="#8a5f1c"/>
+<ellipse cx="513" cy="294" rx="8" ry="2" fill="#6e4813"/>
+</g>
+</svg>

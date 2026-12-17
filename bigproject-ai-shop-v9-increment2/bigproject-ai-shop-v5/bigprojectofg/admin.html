@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin</title>
+<style>body{font:15px system-ui;max-width:1000px;margin:30px auto;padding:0 16px;background:#faf7f2}.k{display:flex;gap:14px;flex-wrap:wrap}.k div{background:#fff;padding:18px 26px;border-radius:16px}.k b{display:block;font-size:30px}table{width:100%;background:#fff;border-collapse:collapse;border-radius:12px;margin:10px 0 30px;font-size:13px}td,th{padding:8px 10px;border-bottom:1px solid #eee;text-align:left}</style>
+<h2>Shop dashboard</h2><div class="k" id="k"></div><h3>Top viewed products</h3><div id="t"></div><h3>Signups</h3><div id="u"></div><h3>Recent activity</h3><div id="r"></div>
+<script>const key=prompt('Admin key');fetch('/api/admin',{headers:{'x-admin-key':key||''}}).then(r=>r.json()).then(d=>{if(d.error)return document.body.innerHTML='<h3>'+d.error+'</h3>';
+const T=(h,rows)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+String(c??'').replace(/</g,'&lt;')+'</td>').join('')+'</tr>').join('')+'</table>';
+k.innerHTML=[['Visitors',d.visitors],['Page visits',d.visits],['Product views',d.productViews],['Signups',d.signups]].map(x=>`<div><b>${x[1]}</b>${x[0]}</div>`).join('');
+t.innerHTML=T(['Product','Views'],d.topProducts);u.innerHTML=T(['Time','Name','Email','Phone'],d.users.map(x=>[x.ts,x.name,x.email,x.phone]));
+r.innerHTML=T(['Time','Visitor','Event','Detail'],d.recent.map(x=>[x.ts,x.vid.slice(0,6),x.type,x.name||x.q||x.ids||x.page]))})</script>
